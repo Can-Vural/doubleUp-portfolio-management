@@ -1,0 +1,412 @@
+/* ============================================================
+   VaultEdge Portföy & Yatırım Danışmanlığı — Platform Extensions
+   ============================================================ */
+
+/* --- HERO PRODUCT SLIDER --- */
+.ve-slider-hero {
+  position: relative;
+  background: linear-gradient(135deg, #0d1b2a 0%, #162032 55%, #1a2f4b 100%);
+  padding: 120px 0 80px;
+  overflow: hidden;
+  color: #fff;
+}
+.ve-slider-hero::after {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(212,160,23,0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ve-slides-wrapper {
+  position: relative;
+  min-height: 440px;
+}
+.ve-slide-item {
+  display: none;
+  animation: veFadeSlide 0.55s ease;
+}
+.ve-slide-item.active {
+  display: block;
+}
+@keyframes veFadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ve-slide-card-visual {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,160,23,0.32);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.ve-slide-card-visual:hover {
+  transform: translateY(-6px);
+  border-color: var(--ve-emerald);
+}
+.ve-slide-img {
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.ve-slide-img-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: rgba(13,27,42,0.88);
+  color: var(--ve-gold);
+  border: 1px solid rgba(212,160,23,0.4);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ve-slide-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 20px;
+  background: rgba(13,27,42,0.92);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  gap: 10px;
+  text-align: center;
+}
+.ve-slide-metrics small {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.ve-slide-metrics strong {
+  font-size: 17px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  color: var(--ve-emerald);
+}
+.ve-slide-title {
+  font-size: 46px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.ve-slide-title span { color: var(--ve-gold); }
+.ve-slide-desc {
+  font-size: 16.5px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.ve-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.ve-slider-dots {
+  display: flex;
+  gap: 10px;
+}
+.ve-dot {
+  width: 34px;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.ve-dot.active {
+  width: 54px;
+  background: var(--ve-gold);
+}
+.ve-slider-arrows {
+  display: flex;
+  gap: 10px;
+}
+.ve-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.ve-arrow-btn:hover {
+  background: var(--ve-gold);
+  color: var(--ve-dark);
+  border-color: var(--ve-gold);
+}
+
+/* --- MARKET TICKER STRIP --- */
+.ve-market-strip {
+  background: #162032;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 0;
+}
+.ve-market-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.ve-market-pill {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ve-market-pill span { color: rgba(255,255,255,0.75); font-size: 13px; font-weight: 600; }
+.ve-market-pill strong { color: #fff; font-size: 15px; font-family: 'Nunito', sans-serif; }
+.ve-up { color: #10b981 !important; font-size: 12.5px; font-weight: 700; }
+.ve-down { color: #f87171 !important; font-size: 12.5px; font-weight: 700; }
+
+/* --- CHARTS SECTION --- */
+.ve-chart-card {
+  background: #ffffff;
+  border: 1px solid var(--ve-border);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: var(--ve-shadow);
+  height: 100%;
+}
+.ve-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ve-border);
+}
+.ve-chart-header h4 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+.ve-chart-tabs {
+  display: flex;
+  gap: 6px;
+}
+.ve-chart-tab {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ve-border);
+  background: var(--ve-light);
+  color: var(--ve-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.ve-chart-tab.active, .ve-chart-tab:hover {
+  background: var(--ve-dark);
+  color: var(--ve-gold);
+  border-color: var(--ve-dark);
+}
+.ve-canvas-box {
+  position: relative;
+  height: 310px;
+  width: 100%;
+}
+
+/* --- ANNOUNCEMENTS & MODAL --- */
+.ve-ann-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ve-ann-card {
+  background: #fff;
+  border: 1px solid var(--ve-border);
+  border-left: 5px solid var(--ve-gold);
+  border-radius: 12px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+.ve-ann-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 28px rgba(13,27,42,0.09);
+  border-left-color: var(--ve-emerald);
+}
+.ve-ann-badge {
+  display: inline-block;
+  background: rgba(13,27,42,0.07);
+  color: var(--ve-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 50px;
+  margin-bottom: 8px;
+}
+.ve-ann-badge-new {
+  background: rgba(16,185,129,0.14);
+  color: #047857;
+}
+.ve-ann-card h5 {
+  font-size: 17.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--ve-dark);
+}
+.ve-ann-card p {
+  font-size: 14px;
+  color: var(--ve-text);
+  margin: 0;
+}
+.ve-ann-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+.ve-ann-date {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.ve-ann-action {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9c730a;
+}
+
+/* Custom Modal */
+.ve-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,27,42,0.78);
+  backdrop-filter: blur(4px);
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ve-modal-backdrop.open {
+  display: flex;
+}
+.ve-modal-box {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.45);
+  border-top: 5px solid var(--ve-gold);
+  animation: veFadeSlide 0.3s ease;
+}
+.ve-modal-head {
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--ve-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ve-modal-close {
+  background: var(--ve-light);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--ve-dark);
+  flex-shrink: 0;
+}
+.ve-modal-close:hover { background: var(--ve-gold); }
+.ve-modal-body {
+  padding: 24px 28px 30px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ve-dark);
+}
+.ve-attachment-list {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ve-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ve-attachment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ve-light);
+  border: 1px solid var(--ve-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+
+/* --- PRODUCT DETAIL PAGE --- */
+.ve-pricing-box {
+  background: linear-gradient(135deg, var(--ve-dark), var(--ve-navy));
+  color: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid rgba(212,160,23,0.35);
+}
+.ve-pricing-box h3 { color: var(--ve-gold); font-weight: 900; font-size: 32px; }
+.ve-pricing-box ul { list-style: none; padding: 0; margin: 20px 0; }
+.ve-pricing-box ul li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14.5px; display: flex; align-items: center; gap: 10px; }
+.ve-pricing-box ul li i { color: var(--ve-emerald); }
+
+/* --- ADMIN PANEL --- */
+.ve-admin-body { background: #f1f5f9; min-height: 100vh; }
+.ve-admin-topbar {
+  background: var(--ve-dark);
+  color: #fff;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--ve-gold);
+}
+.ve-admin-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  border: 1px solid var(--ve-border);
+  box-shadow: 0 4px 20px rgba(13,27,42,0.06);
+  margin-bottom: 24px;
+}
+.ve-file-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  background: #f8fafc;
+  transition: all 0.25s ease;
+}
+.ve-file-dropzone:hover {
+  border-color: var(--ve-gold);
+  background: rgba(212,160,23,0.05);
+}
+
+@media (max-width: 991px) {
+  .ve-market-grid { grid-template-columns: repeat(2, 1fr); }
+  .ve-slide-title { font-size: 32px; }
+}
+@media (max-width: 767px) {
+  .ve-market-grid { grid-template-columns: 1fr; }
+  .ve-ann-card { flex-direction: column; align-items: flex-start; }
+  .ve-ann-right { text-align: left; }
+}

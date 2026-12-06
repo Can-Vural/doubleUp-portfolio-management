@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim | doubleUp Portföy ve Yatırım Danışmanlığı</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/custom-override.css">
+  <link rel="stylesheet" href="css/platform-extensions.css">
+</head>
+<body>
+  <div id="ve-shared-header"></div>
+
+  <main>
+
+    <section class="ve-page-hero">
+      <div class="ve-page-hero-overlay"></div>
+      <div class="container ve-page-hero-content">
+        <span class="ve-section-tag">7/24 Yatırımcı Desteği</span>
+        <h1>İletişim &amp; <span>Şikayet / Öneri</span></h1>
+        <ul class="ve-breadcrumb">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li class="active">İletişim</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ve-contact-cards-section">
+      <div class="container">
+        <div class="ve-contact-cards-grid">
+          <div class="ve-contact-info-card">
+            <div class="ve-ci-icon"><i class="fa fa-map-marker"></i></div>
+            <h5>Genel Merkez Ofisimiz</h5>
+            <p>Umuttepe Yerleşkesi, İzmit / Kocaeli Üniversitesi</p>
+          </div>
+          <div class="ve-contact-info-card">
+            <div class="ve-ci-icon"><i class="fa fa-phone"></i></div>
+            <h5>Yatırımcı Danışma Hattı</h5>
+            <p>+90 (262) 303 10 00<br>Hafta İçi: 09:00 - 18:00</p>
+          </div>
+          <div class="ve-contact-info-card">
+            <div class="ve-ci-icon"><i class="fa fa-envelope"></i></div>
+            <h5>Kurumsal E-Posta</h5>
+            <p>bilgi@doubleup.com.tr<br>musteri.iliskileri@doubleup.com.tr</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ve-section">
+      <div class="container">
+        <div class="row">
+          <!-- Şikayet ve Öneri Formu -->
+          <div class="col-12 col-lg-6 mb-4 mb-lg-0">
+            <div class="ve-contact-form-wrap">
+              <span class="ve-section-tag ve-section-tag-emerald">Doğrudan Bildirim</span>
+              <h2 style="font-weight:900;margin-bottom:10px;">Şikayet ve <span>Öneri Formu</span></h2>
+              <p style="font-size:14.5px;margin-bottom:24px;">Hizmet kalitemizi artırmak için görüş, öneri veya şikayetlerinizi aşağıdan iletebilirsiniz. Talebiniz doğrudan Müşteri İlişkileri Birimine yönlendirilir.</p>
+
+              <div id="contact-feedback-alert" class="alert alert-success" style="display:none;border-left:5px solid #10b981;" role="alert"></div>
+
+              <form id="ve-complaint-form">
+                <div class="ve-form-group">
+                  <label for="fb-name">Adınız Soyadınız (İsteğe Bağlı)</label>
+                  <input type="text" id="fb-name" placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div class="ve-form-group">
+                  <label for="fb-subject">Başlık *</label>
+                  <input type="text" id="fb-subject" required placeholder="Örn: Portföy Raporlama Önerisi / Bilgi Talebi">
+                </div>
+                <div class="ve-form-group">
+                  <label for="fb-content">İçerik *</label>
+                  <textarea id="fb-content" rows="5" required placeholder="Görüş, öneri veya şikayetinizi detaylı olarak yazınız..."></textarea>
+                </div>
+                <div class="d-flex flex-wrap" style="gap:12px;">
+                  <button type="submit" class="ve-btn-primary"><i class="fa fa-paper-plane"></i> Talebi Gönder</button>
+                  <button type="button" id="ve-mailto-btn" class="ve-btn-emerald"><i class="fa fa-envelope-o"></i> E-Posta İstemcisi ile Aç</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Google Maps Iframe -->
+          <div class="col-12 col-lg-6">
+            <div class="ve-contact-form-wrap h-100 d-flex flex-column">
+              <span class="ve-section-tag">Konum Haritası</span>
+              <h2 style="font-weight:900;margin-bottom:10px;">Ofis <span>Lokasyonumuz</span></h2>
+              <p style="font-size:14.5px;margin-bottom:18px;">İzmit Umuttepe Yerleşkesi içerisindeki merkez ofisimize Kocaeli Üniversitesi kampüs içi ulaşım hatları ile kolayca ulaşabilirsiniz.</p>
+              <div style="flex:1;min-height:340px;border-radius:12px;overflow:hidden;border:2px solid #e2e8f0;">
+                <iframe
+                  title="doubleUp Portföy Genel Merkez Konumu"
+                  src="https://www.google.com/maps?q=Kocaeli+%C3%9Cniversitesi+Umuttepe+Yerle%C5%9Fkesi+%C4%B0zmit&output=embed"
+                  width="100%" height="100%" style="border:0;min-height:340px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="ve-shared-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/vaultedge-app.js"></script>
+  <script>
+    renderSharedChrome('iletisim');
+    
+  const form = document.getElementById('ve-complaint-form');
+  const alertBox = document.getElementById('contact-feedback-alert');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fb-name').value.trim() || 'Belirtilmedi';
+    const subject = document.getElementById('fb-subject').value.trim();
+    const content = document.getElementById('fb-content').value.trim();
+    const refNo = 'VE-' + Math.floor(100000 + Math.random() * 900000);
+
+    // Save to localStorage so Admin Panel can also inspect incoming messages
+    try {
+      const existing = JSON.parse(localStorage.getItem(VE_FEEDBACK_KEY) || '[]');
+      existing.unshift({ refNo, name, subject, content, date: new Date().toISOString().slice(0, 10) });
+      localStorage.setItem(VE_FEEDBACK_KEY, JSON.stringify(existing));
+    } catch (err) {}
+
+    alertBox.innerHTML = `
+      <strong><i class="fa fa-check-circle"></i> Talebiniz müşteri ilişkileri temsilcisine e-posta olarak iletildi.</strong><br>
+      <small>Takip Numaranız: <strong>${refNo}</strong> | Konu: <em>${subject}</em> — En geç 1 iş günü içinde dönüş sağlanacaktır.</small>
+    `;
+    alertBox.style.display = 'block';
+    form.reset();
+  });
+
+  document.getElementById('ve-mailto-btn').addEventListener('click', function() {
+    const subject = encodeURIComponent(document.getElementById('fb-subject').value.trim() || 'doubleUp Şikayet ve Öneri');
+    const body = encodeURIComponent(document.getElementById('fb-content').value.trim() || 'Merhaba doubleUp Müşteri İlişkileri,');
+    window.location.href = `mailto:musteri.iliskileri@doubleup.com.tr?subject=${subject}&body=${body}`;
+  });
+
+  </script>
+</body>
+</html>

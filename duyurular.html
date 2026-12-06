@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tüm Duyurular | doubleUp Portföy ve Yatırım Danışmanlığı</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/custom-override.css">
+  <link rel="stylesheet" href="css/platform-extensions.css">
+</head>
+<body>
+  <div id="ve-shared-header"></div>
+
+  <main>
+
+    <section class="ve-page-hero">
+      <div class="ve-page-hero-overlay"></div>
+      <div class="container ve-page-hero-content">
+        <span class="ve-section-tag">Piyasa Bülteni &amp; Arşiv</span>
+        <h1>Tüm Duyurular ve <span>Piyasa Fırsatları</span></h1>
+        <ul class="ve-breadcrumb">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li class="active">Duyurular</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ve-section ve-services-section">
+      <div class="container">
+        <div class="row mb-4 align-items-center">
+          <div class="col-12 col-md-5 mb-3 mb-md-0">
+            <input type="text" id="ann-search-input" class="form-control" placeholder="Duyuru başlığı veya içerikte ara..." aria-label="Duyuru Ara">
+          </div>
+          <div class="col-12 col-md-7 text-md-right">
+            <select id="ann-cat-filter" class="form-control d-inline-block w-auto" aria-label="Kategori Filtrele">
+              <option value="ALL">Tüm Kategoriler</option>
+              <option value="Piyasa Analizi">Piyasa Analizi</option>
+              <option value="Yeni Fon / Halka Arz">Yeni Fon / Halka Arz</option>
+              <option value="Strateji Bülteni">Strateji Bülteni</option>
+              <option value="Kıymetli Madenler">Kıymetli Madenler</option>
+              <option value="Emeklilik Planları">Emeklilik Planları</option>
+              <option value="Kurumsal Duyuru">Kurumsal Duyuru</option>
+            </select>
+            <button type="button" id="ann-sort-btn" class="btn btn-outline-secondary ml-2">
+              <i class="fa fa-sort-amount-asc"></i> Eskiden Yeniye Sırala
+            </button>
+          </div>
+        </div>
+
+        <div class="ve-ann-list" id="ve-all-announcements"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="ve-shared-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/vaultedge-app.js"></script>
+  <script>
+    renderSharedChrome('duyurular');
+    
+  let allSortAsc = false;
+
+  function renderAllAnnouncements() {
+    const query = (document.getElementById('ann-search-input').value || '').toLowerCase();
+    const cat = document.getElementById('ann-cat-filter').value;
+    const all = getAnnouncements();
+
+    const filtered = all
+      .filter(item => {
+        const matchCat = cat === 'ALL' || item.category === cat;
+        const matchText = item.title.toLowerCase().includes(query) || item.content.toLowerCase().includes(query);
+        return matchCat && matchText;
+      })
+      .sort((a, b) => allSortAsc
+        ? new Date(a.date) - new Date(b.date)
+        : new Date(b.date) - new Date(a.date)
+      );
+
+    const container = document.getElementById('ve-all-announcements');
+    if (!filtered.length) {
+      container.innerHTML = '<div class="alert alert-info">Arama kriterlerinize uygun duyuru bulunamadı.</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map((item, idx) => `
+      <div class="ve-ann-card" role="button" tabindex="0" onclick="openAnnouncementModal('${item.id}')" onkeypress="if(event.key==='Enter')openAnnouncementModal('${item.id}')">
+        <div>
+          <span class="ve-ann-badge ${idx === 0 ? 've-ann-badge-new' : ''}">${item.category}</span>
+          ${item.attachments && item.attachments.length ? `<span class="ve-ann-badge ml-1"><i class="fa fa-paperclip"></i> ${item.attachments.length} Dosya</span>` : ''}
+          <h5>${item.title}</h5>
+          <p>${item.summary || item.content.substring(0, 160) + '...'}</p>
+        </div>
+        <div class="ve-ann-right">
+          <span class="ve-ann-date"><i class="fa fa-calendar"></i> ${formatDateTR(item.date)}</span>
+          <span class="ve-ann-action">Detayı Aç <i class="fa fa-external-link"></i></span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('ann-search-input').addEventListener('input', renderAllAnnouncements);
+  document.getElementById('ann-cat-filter').addEventListener('change', renderAllAnnouncements);
+  document.getElementById('ann-sort-btn').addEventListener('click', function () {
+    allSortAsc = !allSortAsc;
+    this.innerHTML = allSortAsc
+      ? '<i class="fa fa-sort-amount-desc"></i> Yeniden Eskiye Sırala'
+      : '<i class="fa fa-sort-amount-asc"></i> Eskiden Yeniye Sırala';
+    renderAllAnnouncements();
+  });
+  renderAllAnnouncements();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli Girişi | doubleUp</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../css/custom-override.css">
+  <link rel="stylesheet" href="../css/platform-extensions.css">
+</head>
+<body style="background:linear-gradient(135deg,#0d1b2a 0%,#1a2f4b 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
+
+  <div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:38px;box-shadow:0 24px 60px rgba(0,0,0,0.45);border-top:5px solid #d4a017;">
+    <div class="text-center mb-4">
+      <div style="width:52px;height:52px;background:#0d1b2a;color:#d4a017;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;margin-bottom:12px;">dU</div>
+      <h3 style="font-weight:900;margin-bottom:4px;">double<span style="color:#d4a017;">Up</span> Admin</h3>
+      <p style="font-size:13.5px;color:#64748b;">İçerik ve Duyuru Yönetim Sistemi</p>
+    </div>
+
+    <div id="login-error" class="alert alert-danger" style="display:none;font-size:13.5px;"></div>
+
+    <form id="admin-login-form">
+      <div class="ve-form-group">
+        <label for="admin-email">Kurumsal E-Posta</label>
+        <input type="email" id="admin-email" required placeholder="admin@doubleup.com.tr">
+      </div>
+      <div class="ve-form-group">
+        <label for="admin-pass">Yönetici Şifresi</label>
+        <input type="password" id="admin-pass" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="ve-btn-primary w-100 justify-content-center mb-2"><i class="fa fa-sign-in"></i> Güvenli Giriş Yap</button>
+      <button type="button" id="fill-demo-btn" class="btn btn-outline-secondary btn-sm w-100"><i class="fa fa-magic"></i> Demo Bilgilerini Otomatik Doldur</button>
+    </form>
+
+    <div class="mt-4 p-3 rounded" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:12.5px;">
+      <strong>Sunum / Demo Giriş Bilgileri:</strong><br>
+      E-posta: <code>admin@doubleup.com.tr</code> | Şifre: <code>vault2026</code>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="../index.html" style="font-size:13.5px;color:#0d1b2a;font-weight:700;"><i class="fa fa-arrow-left"></i> Ana Siteye Dön</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('fill-demo-btn').addEventListener('click', function() {
+      document.getElementById('admin-email').value = 'admin@doubleup.com.tr';
+      document.getElementById('admin-pass').value = 'vault2026';
+    });
+
+    document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const pass = document.getElementById('admin-pass').value.trim();
+      if (email === 'admin@doubleup.com.tr' && pass === 'vault2026') {
+        sessionStorage.setItem('ve_admin_logged_in', 'true');
+        window.location.href = 'admin-panel.html';
+      } else {
+        const err = document.getElementById('login-error');
+        err.textContent = 'Hatalı e-posta veya şifre! Demo bilgilerini kullanabilirsiniz.';
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

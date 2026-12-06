@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli | doubleUp</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../css/custom-override.css">
+  <link rel="stylesheet" href="../css/platform-extensions.css">
+</head>
+<body class="ve-admin-body">
+
+  <div class="ve-admin-topbar">
+    <div class="d-flex align-items-center" style="gap:12px;">
+      <span class="ve-logo-icon">dU</span>
+      <div>
+        <strong style="font-size:18px;color:#fff;">doubleUp Yönetim Paneli</strong>
+        <span class="badge badge-warning ml-2">Client-Side / LocalStorage Aktif</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center" style="gap:12px;">
+      <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa fa-external-link"></i> Canlı Siteyi Gör</a>
+      <button id="admin-logout-btn" class="btn btn-sm btn-danger"><i class="fa fa-sign-out"></i> Çıkış</button>
+    </div>
+  </div>
+
+  <div class="container py-5">
+    <!-- KPI Cards -->
+    <div class="row mb-4">
+      <div class="col-12 col-md-4 mb-3">
+        <div class="ve-admin-card mb-0 d-flex align-items-center justify-content-between">
+          <div>
+            <small class="text-muted font-weight-bold text-uppercase">Yayındaki Duyurular</small>
+            <h2 id="kpi-ann-count" style="font-weight:900;margin:4px 0 0;">0</h2>
+          </div>
+          <div class="ve-service-icon mb-0"><i class="fa fa-bullhorn"></i></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div class="ve-admin-card mb-0 d-flex align-items-center justify-content-between">
+          <div>
+            <small class="text-muted font-weight-bold text-uppercase">Aktif Yatırım Ürünleri</small>
+            <h2 style="font-weight:900;margin:4px 0 0;">4</h2>
+          </div>
+          <div class="ve-service-icon mb-0"><i class="fa fa-line-chart"></i></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div class="ve-admin-card mb-0 d-flex align-items-center justify-content-between">
+          <div>
+            <small class="text-muted font-weight-bold text-uppercase">Gelen Şikayet / Öneri</small>
+            <h2 id="kpi-fb-count" style="font-weight:900;margin:4px 0 0;">0</h2>
+          </div>
+          <div class="ve-service-icon mb-0"><i class="fa fa-envelope"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Yeni Duyuru Ekleme Formu (Çoklu Dosya Destekli) -->
+      <div class="col-12 col-lg-5 mb-4">
+        <div class="ve-admin-card">
+          <h4 style="font-weight:900;margin-bottom:6px;"><i class="fa fa-plus-circle text-warning mr-1"></i> Yeni Duyuru Ekle</h4>
+          <p style="font-size:13.5px;color:#64748b;margin-bottom:20px;">Eklediğiniz duyuru <code>localStorage</code> hafızasına kaydedilir ve ana sayfadaki duyurular listesi ile modal penceresine anında yansır.</p>
+
+          <div id="admin-save-alert" class="alert alert-success" style="display:none;font-size:13.5px;"></div>
+
+          <form id="admin-ann-form">
+            <div class="ve-form-group">
+              <label for="ann-title">Duyuru Başlığı *</label>
+              <input type="text" id="ann-title" required placeholder="Örn: 2027 Q1 Altın ve Döviz Strateji Raporu">
+            </div>
+
+            <div class="ve-form-group">
+              <label for="ann-category">Kategori *</label>
+              <select id="ann-category">
+                <option value="Piyasa Analizi">Piyasa Analizi</option>
+                <option value="Yeni Fon / Halka Arz">Yeni Fon / Halka Arz</option>
+                <option value="Strateji Bülteni">Strateji Bülteni</option>
+                <option value="Kıymetli Madenler">Kıymetli Madenler</option>
+                <option value="Emeklilik Planları">Emeklilik Planları</option>
+                <option value="Kurumsal Duyuru">Kurumsal Duyuru</option>
+              </select>
+            </div>
+
+            <div class="ve-form-group">
+              <label for="ann-content">Duyuru İçeriği *</label>
+              <textarea id="ann-content" rows="5" required placeholder="Duyurunun detaylı açıklamasını ve yatırımcı bilgilendirmesini giriniz..."></textarea>
+            </div>
+
+            <div class="ve-form-group">
+              <label for="ann-files">Ek Dosyalar (PDF, Word, Görsel)</label>
+              <div class="ve-file-dropzone">
+                <i class="fa fa-cloud-upload fa-2x text-warning mb-2"></i>
+                <p style="font-size:13px;margin-bottom:8px;">PDF rapor, Word (.doc/.docx) bülten veya görsel seçin</p>
+                <input type="file" id="ann-files" accept=".pdf,.doc,.docx,image/*" multiple class="form-control-file">
+              </div>
+              <div id="selected-files-preview" class="mt-2" style="font-size:12.5px;"></div>
+            </div>
+
+            <button type="submit" class="ve-btn-primary w-100 justify-content-center"><i class="fa fa-save"></i> Duyuruyu Yayınla (LocalStorage)</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mevcut Duyurular ve Gelen Mesajlar -->
+      <div class="col-12 col-lg-7">
+        <div class="ve-admin-card">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap:10px;">
+            <h4 style="font-weight:900;margin:0;"><i class="fa fa-list text-success mr-1"></i> Yayındaki Duyurular</h4>
+            <button id="reset-defaults-btn" class="btn btn-sm btn-outline-secondary"><i class="fa fa-refresh"></i> Varsayılanlara Sıfırla</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover" style="font-size:13.5px;">
+              <thead class="thead-light">
+                <tr>
+                  <th>Tarih</th>
+                  <th>Başlık &amp; Kategori</th>
+                  <th>Ekler</th>
+                  <th class="text-right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="admin-ann-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ve-admin-card">
+          <h4 style="font-weight:900;margin-bottom:14px;"><i class="fa fa-inbox text-primary mr-1"></i> İletişim Formundan Gelen Talepler</h4>
+          <div id="admin-fb-list" style="font-size:13.5px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/vaultedge-app.js"></script>
+  <script>
+    if (!sessionStorage.getItem('ve_admin_logged_in')) {
+      sessionStorage.setItem('ve_admin_logged_in', 'true');
+    }
+
+    document.getElementById('admin-logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('ve_admin_logged_in');
+      window.location.href = 'admin-giris.html';
+    });
+
+    const fileInput = document.getElementById('ann-files');
+    const previewBox = document.getElementById('selected-files-preview');
+
+    fileInput.addEventListener('change', () => {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) { previewBox.innerHTML = ''; return; }
+      previewBox.innerHTML = files.map(f => {
+        const sizeKB = Math.round(f.size / 1024) + ' KB';
+        return `<div class="badge badge-light border p-2 mr-1 mb-1"><i class="fa fa-file"></i> ${f.name} (${sizeKB})</div>`;
+      }).join('');
+    });
+
+    function readFilesAsAttachments(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(files.map(file => new Promise((resolve) => {
+        const sizeStr = file.size > 1024 * 1024
+          ? (file.size / (1024 * 1024)).toFixed(1) + ' MB'
+          : Math.max(1, Math.round(file.size / 1024)) + ' KB';
+
+        let fType = 'doc';
+        if (file.name.toLowerCase().endsWith('.pdf')) fType = 'pdf';
+        else if (file.type.startsWith('image/')) fType = 'image';
+
+        if (file.size <= 1500000) {
+          const reader = new FileReader();
+          reader.onload = () => resolve({ name: file.name, type: fType, size: sizeStr, dataUrl: reader.result });
+          reader.onerror = () => resolve({ name: file.name, type: fType, size: sizeStr });
+          reader.readAsDataURL(file);
+        } else {
+          resolve({ name: file.name, type: fType, size: sizeStr });
+        }
+      })));
+    }
+
+    document.getElementById('admin-ann-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const title = document.getElementById('ann-title').value.trim();
+      const category = document.getElementById('ann-category').value;
+      const content = document.getElementById('ann-content').value.trim();
+      const attachments = await readFilesAsAttachments(fileInput.files);
+
+      const newAnn = {
+        id: 'ann-' + Date.now(),
+        title,
+        category,
+        date: new Date().toISOString().slice(0, 10),
+        summary: content.length > 140 ? content.substring(0, 140) + '...' : content,
+        content,
+        attachments
+      };
+
+      const current = getAnnouncements();
+      current.unshift(newAnn);
+      saveAnnouncements(current);
+
+      const alertEl = document.getElementById('admin-save-alert');
+      alertEl.innerHTML = `<i class="fa fa-check-circle"></i> <strong>"${title}"</strong> başarıyla yayınlandı! Ana sayfa ve duyurular sayfasında anında görüntülenebilir.`;
+      alertEl.style.display = 'block';
+
+      this.reset();
+      previewBox.innerHTML = '';
+      renderAdminTables();
+    });
+
+    window.deleteAnnouncement = function(id) {
+      const updated = getAnnouncements().filter(item => item.id !== id);
+      saveAnnouncements(updated);
+      renderAdminTables();
+    };
+
+    document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+      saveAnnouncements([...DEFAULT_ANNOUNCEMENTS]);
+      renderAdminTables();
+    });
+
+    function renderAdminTables() {
+      const list = getAnnouncements();
+      document.getElementById('kpi-ann-count').textContent = list.length;
+
+      const tbody = document.getElementById('admin-ann-tbody');
+      tbody.innerHTML = list.map(item => `
+        <tr>
+          <td style="white-space:nowrap;">${item.date}</td>
+          <td>
+            <strong>${item.title}</strong><br>
+            <span class="badge badge-secondary">${item.category}</span>
+          </td>
+          <td>${(item.attachments && item.attachments.length) ? item.attachments.length + ' Dosya' : '-'}</td>
+          <td class="text-right">
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteAnnouncement('${item.id}')" title="Sil"><i class="fa fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+
+      const feedbacks = JSON.parse(localStorage.getItem(VE_FEEDBACK_KEY) || '[]');
+      document.getElementById('kpi-fb-count').textContent = feedbacks.length;
+      const fbContainer = document.getElementById('admin-fb-list');
+      if (!feedbacks.length) {
+        fbContainer.innerHTML = '<p class="text-muted mb-0">Henüz iletişim formundan gönderilmiş yeni bir talep bulunmuyor.</p>';
+      } else {
+        fbContainer.innerHTML = feedbacks.map(fb => `
+          <div class="p-3 mb-2 rounded border bg-light">
+            <div class="d-flex justify-content-between">
+              <strong>[${fb.refNo}] ${fb.subject}</strong>
+              <small class="text-muted">${fb.date} — ${fb.name}</small>
+            </div>
+            <p class="mb-0 mt-1">${fb.content}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    renderAdminTables();
+  </script>
+</body>
+</html>

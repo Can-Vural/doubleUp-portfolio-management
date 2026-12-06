@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yatırım Ürünü Detayı | doubleUp Portföy ve Yatırım Danışmanlığı</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/custom-override.css">
+  <link rel="stylesheet" href="css/platform-extensions.css">
+</head>
+<body>
+  <div id="ve-shared-header"></div>
+
+  <main>
+
+    <section class="ve-page-hero">
+      <div class="ve-page-hero-overlay"></div>
+      <div class="container ve-page-hero-content">
+        <span class="ve-section-tag" id="pd-badge">Yatırım Ürünü</span>
+        <h1 id="pd-title">Bireysel <span>Portföy Yönetimi</span></h1>
+        <ul class="ve-breadcrumb">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hizmetler.html">Hizmetlerimiz</a></li>
+          <li class="active" id="pd-crumb">Ürün Detayı</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ve-section">
+      <div class="container">
+        <!-- Ürün Seçici Sekmeler -->
+        <div class="d-flex flex-wrap mb-4" style="gap:10px;">
+          <a href="urun-detay.html?urun=bireysel-portfoy" class="btn btn-outline-dark btn-sm font-weight-bold">Bireysel Portföy Yönetimi</a>
+          <a href="urun-detay.html?urun=algoritmik-fon" class="btn btn-outline-dark btn-sm font-weight-bold">Algoritmik Fon Sepeti</a>
+          <a href="urun-detay.html?urun=kiymetli-madenler" class="btn btn-outline-dark btn-sm font-weight-bold">Kıymetli Madenler Danışmanlığı</a>
+          <a href="urun-detay.html?urun=kurumsal-hazine" class="btn btn-outline-dark btn-sm font-weight-bold">Kurumsal Hazine</a>
+        </div>
+
+        <div class="row">
+          <div class="col-12 col-lg-7 mb-4">
+            <img id="pd-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80" alt="Yatırım Ürünü Görseli" class="img-fluid rounded mb-4 shadow">
+            <h2 style="font-weight:900;margin-bottom:16px;">Ürün Açıklaması ve Yatırım Stratejisi</h2>
+            <p id="pd-desc" style="font-size:16px;line-height:1.85;"></p>
+
+            <h4 style="font-weight:800;margin:28px 0 16px;">Öne Çıkan Avantajlar ve Özellikler</h4>
+            <div id="pd-features" class="d-flex flex-column" style="gap:12px;"></div>
+
+            <div class="ve-chart-card mt-4" style="height:auto;">
+              <h5 style="font-weight:800;margin-bottom:14px;">100 ₺ Başlangıç Yatırımının 6 Çeyreklik Büyüme Simülasyonu</h5>
+              <div style="height:230px;">
+                <canvas id="pdMiniChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="ve-pricing-box sticky-top" style="top:95px;">
+              <span class="ve-ann-badge ve-ann-badge-new mb-2">Ücretlendirme &amp; Koşullar</span>
+              <h4 style="color:#fff;font-weight:800;">Yönetim Ücreti ve Tarifeler</h4>
+              <h3 id="pd-fee" class="my-3">Yıllık %1,25</h3>
+              <p style="color:rgba(255,255,255,0.75);font-size:14px;">Tüm saklama, Takasbank operasyonları ve üç aylık performans raporlaması tarifeye dahildir. Gizli komisyon uygulanmaz.</p>
+              <ul>
+                <li><i class="fa fa-check-circle"></i> <span><strong>Yıllık Ortalama Getiri:</strong> <span id="pd-return">%48,6</span></span></li>
+                <li><i class="fa fa-check-circle"></i> <span><strong>Risk Derecesi:</strong> <span id="pd-risk">Orta - Dinamik</span></span></li>
+                <li><i class="fa fa-check-circle"></i> <span><strong>Minimum Yatırım Tutarı:</strong> <span id="pd-min">250.000 ₺</span></span></li>
+                <li><i class="fa fa-check-circle"></i> <span><strong>Raporlama Sıklığı:</strong> Günlük Dijital + Çeyreklik PDF</span></li>
+              </ul>
+              <a href="iletisim.html" class="ve-btn-primary w-100 justify-content-center mb-2">Bu Ürün İçin Başvur <i class="fa fa-arrow-right"></i></a>
+              <a href="index.html" class="ve-btn-ghost w-100 justify-content-center">Ana Sayfaya Dön</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="ve-shared-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/vaultedge-app.js"></script>
+  <script>
+    renderSharedChrome('urun');
+    
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('urun') || 'bireysel-portfoy';
+  const prod = VE_PRODUCTS[slug] || VE_PRODUCTS['bireysel-portfoy'];
+
+  document.getElementById('pd-badge').textContent = prod.badge;
+  document.getElementById('pd-title').innerHTML = prod.title;
+  document.getElementById('pd-crumb').textContent = prod.title;
+  document.getElementById('pd-image').src = prod.image;
+  document.getElementById('pd-desc').textContent = prod.fullDesc;
+  document.getElementById('pd-fee').textContent = prod.managementFee;
+  document.getElementById('pd-return').textContent = prod.annualReturn;
+  document.getElementById('pd-risk').textContent = prod.riskLevel;
+  document.getElementById('pd-min').textContent = prod.minInvest;
+
+  document.getElementById('pd-features').innerHTML = prod.features.map(f => `
+    <div style="background:#f4f7fb;padding:14px 18px;border-radius:10px;border-left:4px solid #10b981;font-weight:500;color:#0d1b2a;">
+      <i class="fa fa-check-circle text-success mr-2"></i> ${f}
+    </div>
+  `).join('');
+
+  if (typeof Chart !== 'undefined') {
+    new Chart(document.getElementById('pdMiniChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Başlangıç', '1. Çeyrek', '2. Çeyrek', '3. Çeyrek', '4. Çeyrek', 'Güncel'],
+        datasets: [{
+          label: 'Portföy Değeri (₺)',
+          data: prod.chartData,
+          backgroundColor: ['#1a2f4b', '#1a2f4b', '#1a2f4b', '#d4a017', '#d4a017', '#10b981'],
+          borderRadius: 6
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  }
+
+  </script>
+</body>
+</html>
